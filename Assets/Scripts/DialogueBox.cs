@@ -9,18 +9,45 @@ public class DialogueBox : MonoBehaviour
     public TMP_Text nameText;
     public TMP_Text bodyText;
 
-    public bool isOpen = false;
-    public Talk nearTalk;
+    public GameObject choicePanel;
+    public TMP_Text choiceText1;
+    public TMP_Text choiceText2;
 
-    private DialogueLine[] lines;
-    private Talk currentTalk;
+    public bool isOpen = false;
+
+    public Talk nearTalk;
+    public Door nearDoor;
+
+    private Talk current;
     private int index = 0;
+    private bool choosing = false;
+
+    // 기존 대화창의 기본 글자 크기 저장
+    private float defaultBodyFontSize;
+
+    void Awake()
+    {
+        defaultBodyFontSize = bodyText.fontSize;
+    }
 
     void Update()
     {
-        if (Keyboard.current == null) return;
+        Keyboard kb = Keyboard.current;
 
-        if (Keyboard.current.eKey.wasPressedThisFrame)
+        if (kb == null) return;
+
+        if (choosing)
+        {
+            if (kb.digit1Key.wasPressedThisFrame)
+            {
+                Choose(1);
+            }
+            else if (kb.digit2Key.wasPressedThisFrame)
+            {
+                Choose(2);
+            }
+        }
+        else if (kb.eKey.wasPressedThisFrame)
         {
             if (isOpen)
             {
@@ -28,24 +55,27 @@ public class DialogueBox : MonoBehaviour
             }
             else if (nearTalk != null)
             {
-                Show(nearTalk);
+                Open(nearTalk);
+            }
+            else if (nearDoor != null)
+            {
+                nearDoor.Use();
             }
         }
     }
 
-    public void Show(Talk talk)
+    public void Open(Talk talk)
     {
-        currentTalk = talk;
-        lines = talk.lines;
+        current = talk;
         index = 0;
         isOpen = true;
 
         panel.SetActive(true);
 
-        // 해당 오브젝트의 아이템 이미지 표시
-        if (currentTalk.itemPanel != null)
+        // 아이템 이미지 패널 표시
+        if (current.itemPanel != null)
         {
-            currentTalk.itemPanel.SetActive(true);
+            current.itemPanel.SetActive(true);
         }
 
         ShowLine();
@@ -53,32 +83,80 @@ public class DialogueBox : MonoBehaviour
 
     void ShowLine()
     {
-        nameText.text = lines[index].speaker;
-        bodyText.text = lines[index].text;
+        nameText.text = current.lines[index].speaker;
+        bodyText.text = current.lines[index].text;
+
+        // 기본 글자 크기로 초기화
+        bodyText.fontSize = defaultBodyFontSize;
+
+        // 해당 대사에 지정된 글자 크기 적용
+        if (current.lines[index].fontSize > 0)
+        {
+            bodyText.fontSize = current.lines[index].fontSize;
+        }
+
+        bool last = index == current.lines.Length - 1;
+
+        if (last && current.choice1 != "")
+        {
+            ShowChoices();
+        }
     }
 
     void Next()
     {
         index += 1;
 
-        if (index < lines.Length)
+        if (index < current.lines.Length)
         {
             ShowLine();
         }
         else
         {
-            // 대화 종료
-            isOpen = false;
-            panel.SetActive(false);
-
-            // 아이템 이미지도 함께 숨기기
-            if (currentTalk != null &&
-                currentTalk.itemPanel != null)
-            {
-                currentTalk.itemPanel.SetActive(false);
-            }
-
-            currentTalk = null;
+            Close();
         }
+    }
+
+    void ShowChoices()
+    {
+        choosing = true;
+
+        choiceText1.text = "1. " + current.choice1;
+        choiceText2.text = "2. " + current.choice2;
+
+        choicePanel.SetActive(true);
+    }
+
+    void Choose(int number)
+    {
+        Talk chosen = current;
+
+        Close();
+
+        if (number == 1)
+        {
+            chosen.onChoice1.Invoke();
+        }
+        else
+        {
+            chosen.onChoice2.Invoke();
+        }
+    }
+
+    void Close()
+    {
+        choosing = false;
+        isOpen = false;
+
+        panel.SetActive(false);
+        choicePanel.SetActive(false);
+
+        // 아이템 이미지 패널 숨기기
+        if (current != null && current.itemPanel != null)
+        {
+            current.itemPanel.SetActive(false);
+        }
+
+        current = null;
     }
 }

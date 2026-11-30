@@ -1,7 +1,13 @@
+
 using UnityEngine;
+
 [System.Serializable]
 public class DialogueLine
 {
     public string speaker;
-    [TextArea] public string text;
+
+    [TextArea]
+    public string text;
+
+    public float fontSize = 0;
 }
