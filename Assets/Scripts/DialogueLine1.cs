@@ -9,5 +9,7 @@ public class DialogueLine
     [TextArea]
     public string text;
 
+    public Sprite portrait;
+
     public float fontSize = 0;
 }

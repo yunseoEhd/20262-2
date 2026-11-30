@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using TMPro;
 
 public class DialogueBox : MonoBehaviour
@@ -13,6 +14,9 @@ public class DialogueBox : MonoBehaviour
     public TMP_Text choiceText1;
     public TMP_Text choiceText2;
 
+    // 캐릭터 초상화 이미지
+    public Image portraitImage;
+
     public bool isOpen = false;
 
     public Talk nearTalk;
@@ -22,12 +26,18 @@ public class DialogueBox : MonoBehaviour
     private int index = 0;
     private bool choosing = false;
 
-    // 기존 대화창의 기본 글자 크기 저장
+    // 기본 글자 크기 저장
     private float defaultBodyFontSize;
 
     void Awake()
     {
         defaultBodyFontSize = bodyText.fontSize;
+
+        // 게임 시작 시 초상화 숨기기
+        if (portraitImage != null)
+        {
+            portraitImage.gameObject.SetActive(false);
+        }
     }
 
     void Update()
@@ -72,7 +82,6 @@ public class DialogueBox : MonoBehaviour
 
         panel.SetActive(true);
 
-        // 아이템 이미지 패널 표시
         if (current.itemPanel != null)
         {
             current.itemPanel.SetActive(true);
@@ -86,13 +95,20 @@ public class DialogueBox : MonoBehaviour
         nameText.text = current.lines[index].speaker;
         bodyText.text = current.lines[index].text;
 
-        // 기본 글자 크기로 초기화
         bodyText.fontSize = defaultBodyFontSize;
 
-        // 해당 대사에 지정된 글자 크기 적용
         if (current.lines[index].fontSize > 0)
         {
             bodyText.fontSize = current.lines[index].fontSize;
+        }
+
+        // 대사별 캐릭터 초상화 적용
+        Sprite face = current.lines[index].portrait;
+
+        if (portraitImage != null)
+        {
+            portraitImage.sprite = face;
+            portraitImage.gameObject.SetActive(face != null);
         }
 
         bool last = index == current.lines.Length - 1;
@@ -151,10 +167,15 @@ public class DialogueBox : MonoBehaviour
         panel.SetActive(false);
         choicePanel.SetActive(false);
 
-        // 아이템 이미지 패널 숨기기
         if (current != null && current.itemPanel != null)
         {
             current.itemPanel.SetActive(false);
+        }
+
+        // 대화 종료 시 초상화 숨기기
+        if (portraitImage != null)
+        {
+            portraitImage.gameObject.SetActive(false);
         }
 
         current = null;

@@ -3624,19 +3624,24 @@ MonoBehaviour:
   - speaker: "\uC5EC\uD559\uC0DD A"
     text: "\uC557, \uBBF8\uB0A8\uC544! \uC5B4\uB514 \uAC00\uB824\uACE0? \uC810\uC2EC
       \uBA39\uC73C\uB7EC \uAC00\uB294 \uAC70\uC57C? \uB098\uB791 \uAC19\uC774 \uBA39\uC790!"
+    portrait: {fileID: -4376619713063015977, guid: 18bf9b07453c227488cc5292fa4c71c9, type: 3}
     fontSize: 0
   - speaker: "\uCD5C\uBBF8\uB0A8"
     text: "\uC544\uB2C8, \uC7A0\uAE50 \uC625\uC0C1\uC5D0 \uBCFC\uC77C\uC774 \uC788\uC5B4\uC11C"
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: "\uC5EC\uD559\uC0DD A"
     text: "... \uB204\uAC00 \uC625\uC0C1\uC5D0\uC11C \uAE30\uB2E4\uB9AC\uACE0 \uC788\uB2E4\uAC70\uB098?"
+    portrait: {fileID: -7670959797235213014, guid: f57f4c20433a1344d88c980dda102956, type: 3}
     fontSize: 0
   - speaker: "\uCD5C\uBBF8\uB0A8"
     text: "(\uC5BC\uAD74\uC774 \uBD89\uC5B4\uC9C4\uB2E4.)"
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: "\uC5EC\uD559\uC0DD A"
     text: "\uB9DE\uB098 \uBCF4\uB124~ \uC9C8\uD22C \uB098\uC11C \uC548\uB418\uACA0\uB2E4.
       \uBABB \uAC00! \uBABB \uBCF4\uB0B4!"
+    portrait: {fileID: -7670959797235213014, guid: f57f4c20433a1344d88c980dda102956, type: 3}
     fontSize: 0
   choice1: "\uBE44\uCF1C"
   choice2: "\uB098\uAC08 \uAC70\uC57C"
@@ -3677,12 +3682,15 @@ MonoBehaviour:
   - speaker: "\uC5EC\uD559\uC0DD A"
     text: "\uBB50\uC57C?! \uC5F4\uC1E0 \uC5B4\uB514\uC11C \uB09C \uAC70\uC57C? \uB3CC\uB824\uC918!
       \uB098\uAC00\uC9C0 \uB9C8!"
+    portrait: {fileID: -4376619713063015977, guid: 18bf9b07453c227488cc5292fa4c71c9, type: 3}
     fontSize: 0
   - speaker: "\uCD5C\uBBF8\uB0A8"
     text: "(\uC0AC\uC2AC\uB85C \uC5EC\uD559\uC0DD A\uB97C \uAF41\uAF41 \uBB36\uB294\uB2E4)"
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: "\uC5EC\uD559\uC0DD A"
     text: "\uAE84\uC544\uC544\uC544\uC545!! \uBBF8\uB0A8\uC544!! \uAC00\uC9C0\uB9C8\uC544\uC544\uC545"
+    portrait: {fileID: 60179641282763622, guid: 1a3ba25f1351d1d44b296aae9801fa68, type: 3}
     fontSize: 0
 --- !u!1 &349761845
 GameObject:
@@ -3779,6 +3787,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1113007139}
   - {fileID: 276954862}
   - {fileID: 1306956745}
   - {fileID: 619212659}
@@ -3810,6 +3819,7 @@ MonoBehaviour:
   choicePanel: {fileID: 962729066}
   choiceText1: {fileID: 1268387082}
   choiceText2: {fileID: 971378552}
+  portraitImage: {fileID: 1113007137}
   isOpen: 0
   nearTalk: {fileID: 0}
   nearDoor: {fileID: 0}
@@ -3937,6 +3947,7 @@ MonoBehaviour:
   - speaker: "\uC778\uCCB4 \uBAA8\uD615"
     text: "\uC5ED\uC2DC \uADF8\uB807\uC8E0? \uADF8\uB7FC \uC800\uB3C4 \uC5F4\uC1E0\uB294
       \uB4DC\uB9B4 \uC218 \uC5C6\uC5B4\uC694..."
+    portrait: {fileID: 0}
     fontSize: 0
   choice1: 
   choice2: 
@@ -5341,18 +5352,22 @@ MonoBehaviour:
   - speaker: "\uC5EC\uD559\uC0DD A"
     text: "\uBB50, \uC5B4\uCC28\uD53C \uBB38\uC740 \uBBF8\uB9AC \uB2E4 \uC7A0\uAC00\uB1A8\uC73C\uB2C8\uAE4C
       \uBE44\uD0A4\uB77C\uACE0 \uD574\uB3C4 \uBABB\uB098\uAC00\uC9C0\uB9CC."
+    portrait: {fileID: -4376619713063015977, guid: 18bf9b07453c227488cc5292fa4c71c9, type: 3}
     fontSize: 0
   - speaker: "\uC5EC\uD559\uC0DD A"
     text: "\uC815 \uB098\uAC00\uACE0 \uC2F6\uC73C\uBA74 \uB0B4\uAC00 \uAD50\uC2E4\uC5D0
       \uC228\uACA8\uB454 \uC5F4\uC1E0\uB77C\uB3C4 \uCC3E\uC544\uBD10"
+    portrait: {fileID: -4376619713063015977, guid: 18bf9b07453c227488cc5292fa4c71c9, type: 3}
     fontSize: 0
   - speaker: "\uC5EC\uD559\uC0DD A"
     text: "\uC544, \uCC38\uACE0\uB85C \uC774\uC911\uC73C\uB85C \uC7A0\uAC00\uB1A8\uC73C\uB2C8\uAE4C
       \uD544\uC694\uD55C \uC5F4\uC1E0\uB294 \uB450 \uAC1C\uC57C."
+    portrait: {fileID: -7670959797235213014, guid: f57f4c20433a1344d88c980dda102956, type: 3}
     fontSize: 0
   - speaker: "\uC5EC\uD559\uC0DD A"
     text: "\uAD1C\uD55C \uACE0\uC0DD\uD558\uC9C0 \uB9D0\uACE0 \uADF8\uB0E5 \uB098\uB791
       \uB180\uC790~"
+    portrait: {fileID: 0}
     fontSize: 0
   choice1: 
   choice2: 
@@ -6128,6 +6143,81 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1113007136
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1113007139}
+  - component: {fileID: 1113007138}
+  - component: {fileID: 1113007137}
+  m_Layer: 5
+  m_Name: Portrait
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1113007137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1113007136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -4376619713063015977, guid: 18bf9b07453c227488cc5292fa4c71c9, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1113007138
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1113007136}
+  m_CullTransparentMesh: 1
+--- !u!224 &1113007139
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1113007136}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.24}
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 349761849}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: -109.99977, y: -110.208496}
+  m_SizeDelta: {x: 500, y: 1100}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!1 &1182191961
 GameObject:
   m_ObjectHideFlags: 0
@@ -6976,6 +7066,7 @@ MonoBehaviour:
   lines:
   - speaker: 
     text: "\uB204\uAD70\uAC00 \uB0A0 \uADF8\uB838\uB358 \uAC83 \uAC19\uB2E4"
+    portrait: {fileID: 0}
     fontSize: 0
   choice1: 
   choice2: 
@@ -9927,6 +10018,7 @@ MonoBehaviour:
   lines:
   - speaker: 
     text: "\uC1E0\uC0AC\uC2AC\uB85C \uBB38\uC774 \uAD73\uAC8C \uC7A0\uACA8 \uC788\uB2E4."
+    portrait: {fileID: 0}
     fontSize: 0
   choice1: 
   choice2: 
@@ -9992,18 +10084,22 @@ MonoBehaviour:
     text: "\uBBF8\uB0A8\uB2D8! \uC800 \uC5EC\uC790\uC560\uAC00 \uC228\uACA8\uB454
       \uC5F4\uC1E0\uAC00 \uD544\uC694\uD558\uC2E0 \uAC70\uC8E0? \uC800\uC5D0\uAC8C
       \uC5F4\uC1E0\uAC00 \uC788\uC5B4\uC694 \uB4DC\uB9B4\uAC8C\uC694."
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: "\uC778\uCCB4 \uBAA8\uD615"
     text: "\uB300\uC2E0 \uC81C \uBD80\uD0C1 \uD558\uB098\uB9CC \uB4E4\uC5B4\uC8FC\uC2DC\uACA0\uC5B4\uC694?"
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: "\uC778\uCCB4 \uBAA8\uD615"
     text: "\uC774 \uAD50\uC2E4\uC5D0 \uC788\uAC8C \uB41C \uC9C0\uB3C4 \uC5B4\uC5B8
       8\uB144... \uBBF8\uB0A8\uB2D8\uCC98\uB7FC \uC798\uC0DD\uAE34 \uB0A8\uD559\uC0DD\uC740
       \uC815\uB9D0 \uCC98\uC74C \uBD10\uC694."
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: "\uC778\uCCB4 \uBAA8\uD615"
     text: "\uADF8\uB798\uC11C \uADF8\uB7F0\uB370 \uC808 \uD55C \uBC88\uB9CC \uAEF4\uC548\uC544\uC8FC\uC2E4
       \uC218 \uC788\uC744\uAE4C\uC694?"
+    portrait: {fileID: 0}
     fontSize: 0
   choice1: "\uADF8\uB798 (\uC548\uC544\uC900\uB2E4)"
   choice2: "\uC2EB\uC5B4"
@@ -10244,6 +10340,7 @@ MonoBehaviour:
   lines:
   - speaker: "\uC778\uCCB4 \uBAA8\uD615"
     text: "\uC624\uB298\uC744 \uC78A\uC9C0 \uBABB\uD560 \uAC70\uC608\uC694..."
+    portrait: {fileID: 0}
     fontSize: 0
   choice1: 
   choice2: 
@@ -10404,6 +10501,7 @@ MonoBehaviour:
   - speaker: 
     text: "\uC544\uCE68\uC5D0 \uC5EC\uC790\uC560\uB4E4\uC774 \uB0A0 \uB450\uACE0\uC2F8\uC6B4
       \uD754\uC801\uC774\uB2E4"
+    portrait: {fileID: 0}
     fontSize: 0
   choice1: 
   choice2: 
@@ -11021,18 +11119,22 @@ MonoBehaviour:
   - speaker: "\uC5EC\uD559\uC0DD A"
     text: "\uBB50, \uC5B4\uCC28\uD53C \uBB38\uC740 \uBBF8\uB9AC \uB2E4 \uC7A0\uAC00\uB1A8\uC73C\uB2C8\uAE4C
       \uB098\uAC00\uACE0 \uC2F6\uB2E4\uACE0 \uD574\uB3C4 \uBABB\uB098\uAC00\uC9C0\uB9CC."
+    portrait: {fileID: -4376619713063015977, guid: 18bf9b07453c227488cc5292fa4c71c9, type: 3}
     fontSize: 0
   - speaker: "\uC5EC\uD559\uC0DD A"
     text: "\uC815 \uB098\uAC00\uACE0 \uC2F6\uC73C\uBA74 \uB0B4\uAC00 \uAD50\uC2E4\uC5D0
       \uC228\uACA8\uB454 \uC5F4\uC1E0\uB77C\uB3C4 \uCC3E\uC544\uBD10"
+    portrait: {fileID: -7670959797235213014, guid: f57f4c20433a1344d88c980dda102956, type: 3}
     fontSize: 0
   - speaker: "\uC5EC\uD559\uC0DD A"
     text: "\uC544, \uCC38\uACE0\uB85C \uC774\uC911\uC73C\uB85C \uC7A0\uAC00\uB1A8\uC73C\uB2C8\uAE4C
       \uD544\uC694\uD55C \uC5F4\uC1E0\uB294 \uB450 \uAC1C\uC57C."
+    portrait: {fileID: -7670959797235213014, guid: f57f4c20433a1344d88c980dda102956, type: 3}
     fontSize: 0
   - speaker: "\uC5EC\uD559\uC0DD A"
     text: "\uAD1C\uD55C \uACE0\uC0DD\uD558\uC9C0 \uB9D0\uACE0 \uADF8\uB0E5 \uB098\uB791
       \uB180\uC790~"
+    portrait: {fileID: 0}
     fontSize: 0
   choice1: 
   choice2: 
@@ -11233,6 +11335,7 @@ MonoBehaviour:
   lines:
   - speaker: 
     text: "\uB178\uD2B8\uC5D0 \uBB54\uAC00 \uBE7C\uACE1\uD558\uAC8C \uC801\uD600\uC788\uB2E4."
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: 
     text: "\uCD5C\uBBF8\uB0A8 \uC0AC\uB791\uD574 \uCD5C\uBBF8\uB0A8 \uC0AC\uB791\uD574
@@ -11241,6 +11344,7 @@ MonoBehaviour:
       \uCD5C\uBBF8\uB0A8 \uC0AC\uB791\uD574 \uCD5C\uBBF8\uB0A8 \uC0AC\uB791\uD574
       \uCD5C\uBBF8\uB0A8 \uC0AC\uB791\uD574 \uCD5C\uBBF8\uB0A8 \uC0AC\uB791\uD574
       \uCD5C\uBBF8\uB0A8 \uC0AC\uB791\uD574 \uCD5C\uBBF8\uB0A8 \uC0AC\uB791\uD574 "
+    portrait: {fileID: 0}
     fontSize: 0
   choice1: 
   choice2: 
@@ -11663,13 +11767,16 @@ MonoBehaviour:
   lines:
   - speaker: 
     text: "\uBB38\uC774 \uC5F4\uB838\uB2E4."
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: 
     text: "\uC774\uB300\uB85C \uADF8\uB0E5 \uB098\uAC00\uBA74 A\uAC00 \uCAD3\uC544\uC62C\uC9C0\uB3C4
       \uBAA8\uB978\uB2E4. "
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: 
     text: "\uC0AC\uC2AC\uC744 \uD65C\uC6A9\uD560 \uC21C \uC5C6\uC744\uAE4C? "
+    portrait: {fileID: 0}
     fontSize: 0
   choice1: 
   choice2: 
@@ -11731,23 +11838,29 @@ MonoBehaviour:
   - speaker: 
     text: "\uC625\uC0C1\uC5D0 \uAC00\uB824\uBA74 \uAE09\uC2DD\uC2E4\uC744 \uC9C0\uB098\uCCD0
       \uAC00\uC57C \uD55C\uB2E4."
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: 
     text: "\uAE09\uC2DD\uC2E4\uC740 \uBCF5\uB3C4 \uB9E8 \uB05D\uC5D0 \uC788\uB2E4.
       \uC5BC\uB978 \uAC00\uC790."
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: "\uD559\uC0DD\uB4E4"
     text: "\uAE84\uC544\uC544\uC544\uC545!!!!!!!! \uBBF8\uB0A8\uC774\uAC00 \uC810\uC2EC\uC2DC\uAC04\uC5D0
       \uBC16\uC73C\uB85C \uB098\uC654\uC5B4!!!!!!!!!!"
+    portrait: {fileID: 0}
     fontSize: 50
   - speaker: "\uD559\uC0DD\uB4E4"
     text: "\uBAA8\uB450 \uBBF8\uB0A8\uC774\uB97C \uC7A1\uC544!!!!!!!!!!!! "
+    portrait: {fileID: 0}
     fontSize: 50
   - speaker: "\uD559\uC0DD\uB4E4"
     text: "\uBAA8\uB450 \uBBF8\uB0A8\uC774\uB97C \uC7A1\uC544!!!!!!!!!!!! "
+    portrait: {fileID: 0}
     fontSize: 50
   - speaker: "\uCD5C\uBBF8\uB0A8"
     text: "\uC820\uC7A5! \uC7A1\uD788\uAE30 \uC804\uC5D0 \uAC00\uC790! "
+    portrait: {fileID: 0}
     fontSize: 0
   choice1: 
   choice2: 
@@ -11989,21 +12102,26 @@ MonoBehaviour:
   lines:
   - speaker: "\uD3B8\uC9C0"
     text: "\uBBF8\uB0A8\uC774\uC5D0\uAC8C"
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: "\uD3B8\uC9C0"
     text: "\uC624\uB298 \uC810\uC2EC\uC2DC\uAC04\uC5D0 \uB108\uC5D0\uAC8C \uD560
       \uB9D0\uC774 \uC788\uC5B4."
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: "\uD3B8\uC9C0"
     text: "\uC625\uC0C1\uC73C\uB85C \uC62C\uB77C\uC640\uC8FC\uC9C0 \uC54A\uC744\uB798?"
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: "\uCD5C\uBBF8\uB0A8"
     text: "\uC774 \uADC0\uC5EC\uC6B4 \uAE00\uC528\uCCB4\uB294... \uB0B4\uAC00 \uC544\uB294
       \uADF8 \uB140\uC11D\uC758 \uAE00\uC528\uCCB4\uB2E4."
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: "\uCD5C\uBBF8\uB0A8"
     text: "\uB9C8\uCE68 \uC810\uC2EC\uC2DC\uAC04\uC774\uB2C8 \uBC14\uB85C \uC625\uC0C1\uC73C\uB85C
       \uC62C\uB77C\uAC00\uC790."
+    portrait: {fileID: 0}
     fontSize: 0
   choice1: 
   choice2: 
@@ -12210,13 +12328,16 @@ MonoBehaviour:
   - speaker: 
     text: "\uC120\uC0DD\uB2D8\uC774 \uC77D\uACE0 \uACC4\uC168\uB358 \uCC45\uC774\uB2E4.
       \uCC45 \uC81C\uBAA9\uC774..."
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: 
     text: "\uC120\uC0DD\uB2D8\uC774 \uC77D\uACE0 \uACC4\uC168\uB358 \uCC45\uC774\uB2E4.
       \uCC45 \uC81C\uBAA9\uC774..."
+    portrait: {fileID: 0}
     fontSize: 0
   - speaker: 
     text: "\uD559\uC0DD\uACFC \uC120\uC0DD\uC758 \uAE08\uB2E8\uC758 \uC0AC\uB791...?"
+    portrait: {fileID: 0}
     fontSize: 0
   choice1: 
   choice2: 
