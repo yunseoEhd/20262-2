@@ -26,10 +26,8 @@ public class Talk : MonoBehaviour
     {
         if (linesAfterExit != null && linesAfterExit.Length > 0)
         {
-            // 새로운 대사로 변경
             lines = linesAfterExit;
 
-            // 기존 선택지 제거
             choice1 = "";
             choice2 = "";
         }
@@ -38,6 +36,17 @@ public class Talk : MonoBehaviour
     public void Say()
     {
         dialogueBox.Open(this);
+    }
+
+    // 대화가 끝났을 때 호출
+    public void OnDialogueFinished()
+    {
+        Pickup pickup = GetComponent<Pickup>();
+
+        if (pickup != null && pickup.waitForDialogue)
+        {
+            pickup.Collect();
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)

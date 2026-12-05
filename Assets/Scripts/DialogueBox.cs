@@ -147,7 +147,7 @@ public class DialogueBox : MonoBehaviour
     {
         Talk chosen = current;
 
-        Close();
+        Close(false);
 
         if (number == 1)
         {
@@ -157,10 +157,20 @@ public class DialogueBox : MonoBehaviour
         {
             chosen.onChoice2.Invoke();
         }
+
+        // 선택지 대화 종료 후에도 아이템 획득 처리
+        if (chosen != null)
+        {
+            chosen.OnDialogueFinished();
+        }
     }
 
-    void Close()
+    // 대화 종료
+    void Close(bool notifyTalk = true)
     {
+        // 종료되는 대화의 NPC 기억
+        Talk finishedTalk = current;
+
         choosing = false;
         isOpen = false;
 
@@ -179,5 +189,11 @@ public class DialogueBox : MonoBehaviour
         }
 
         current = null;
+
+        // 대화가 완전히 끝나면 아이템 획득
+        if (notifyTalk && finishedTalk != null)
+        {
+            finishedTalk.OnDialogueFinished();
+        }
     }
 }
