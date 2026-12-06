@@ -14,7 +14,6 @@ public class DialogueBox : MonoBehaviour
     public TMP_Text choiceText1;
     public TMP_Text choiceText2;
 
-    // 캐릭터 초상화 이미지
     public Image portraitImage;
 
     public bool isOpen = false;
@@ -22,21 +21,22 @@ public class DialogueBox : MonoBehaviour
     public Talk nearTalk;
     public Door nearDoor;
 
+    // 특정 NPC와 대화하면 추적을 시작할 적들
+    public Talk activationTalk;
+    public Enemy[] enemiesToActivate;
+
     private Talk current;
     private int index = 0;
     private bool choosing = false;
 
-    // 선택지 방향키 선택
     private int pick = 1;
 
-    // 기본 글자 크기 저장
     private float defaultBodyFontSize;
 
     void Awake()
     {
         defaultBodyFontSize = bodyText.fontSize;
 
-        // 게임 시작 시 초상화 숨기기
         if (portraitImage != null)
         {
             portraitImage.gameObject.SetActive(false);
@@ -118,7 +118,6 @@ public class DialogueBox : MonoBehaviour
             bodyText.fontSize = current.lines[index].fontSize;
         }
 
-        // 대사별 캐릭터 초상화 적용
         Sprite face = current.lines[index].portrait;
 
         if (portraitImage != null)
@@ -189,17 +188,35 @@ public class DialogueBox : MonoBehaviour
             chosen.onChoice2.Invoke();
         }
 
-        // 선택지 대화 종료 후에도 아이템 획득 처리
         if (chosen != null)
         {
             chosen.OnDialogueFinished();
+
+            CheckEnemyActivation(chosen);
+        }
+    }
+
+    // 특정 NPC와 대화했는지 확인하고 모든 적의 추적 활성화
+    void CheckEnemyActivation(Talk finishedTalk)
+    {
+        if (finishedTalk == activationTalk)
+        {
+            if (enemiesToActivate != null)
+            {
+                foreach (Enemy enemy in enemiesToActivate)
+                {
+                    if (enemy != null)
+                    {
+                        enemy.ActivateChase();
+                    }
+                }
+            }
         }
     }
 
     // 대화 종료
     void Close(bool notifyTalk = true)
     {
-        // 종료되는 대화의 NPC 기억
         Talk finishedTalk = current;
 
         choosing = false;
@@ -213,7 +230,6 @@ public class DialogueBox : MonoBehaviour
             current.itemPanel.SetActive(false);
         }
 
-        // 대화 종료 시 초상화 숨기기
         if (portraitImage != null)
         {
             portraitImage.gameObject.SetActive(false);
@@ -221,10 +237,11 @@ public class DialogueBox : MonoBehaviour
 
         current = null;
 
-        // 대화가 완전히 끝나면 아이템 획득
         if (notifyTalk && finishedTalk != null)
         {
             finishedTalk.OnDialogueFinished();
+
+            CheckEnemyActivation(finishedTalk);
         }
     }
 }

@@ -33,9 +33,17 @@ public class Talk : MonoBehaviour
         }
     }
 
+    // 대화 시작
     public void Say()
     {
-        dialogueBox.Open(this);
+        if (dialogueBox != null)
+        {
+            dialogueBox.Open(this);
+        }
+        else
+        {
+            Debug.LogWarning(gameObject.name + "의 Dialogue Box가 연결되지 않았습니다.");
+        }
     }
 
     // 대화가 끝났을 때 호출
@@ -49,22 +57,34 @@ public class Talk : MonoBehaviour
         }
     }
 
+    // 플레이어가 대화 범위에 들어왔을 때
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
-            prompt.SetActive(true);
-            dialogueBox.nearTalk = this;
+            if (prompt != null)
+            {
+                prompt.SetActive(true);
+            }
+
+            if (dialogueBox != null)
+            {
+                dialogueBox.nearTalk = this;
+            }
         }
     }
 
+    // 플레이어가 대화 범위에서 나갔을 때
     void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
-            prompt.SetActive(false);
+            if (prompt != null)
+            {
+                prompt.SetActive(false);
+            }
 
-            if (dialogueBox.nearTalk == this)
+            if (dialogueBox != null && dialogueBox.nearTalk == this)
             {
                 dialogueBox.nearTalk = null;
             }
