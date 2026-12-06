@@ -26,6 +26,9 @@ public class DialogueBox : MonoBehaviour
     private int index = 0;
     private bool choosing = false;
 
+    // 선택지 방향키 선택
+    private int pick = 1;
+
     // 기본 글자 크기 저장
     private float defaultBodyFontSize;
 
@@ -42,19 +45,32 @@ public class DialogueBox : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) { return; }
+
         Keyboard kb = Keyboard.current;
 
         if (kb == null) return;
 
         if (choosing)
         {
-            if (kb.digit1Key.wasPressedThisFrame)
+            bool up = kb.upArrowKey.wasPressedThisFrame;
+            bool down = kb.downArrowKey.wasPressedThisFrame;
+
+            if (up)
             {
-                Choose(1);
+                pick = 1;
+                DrawChoices();
             }
-            else if (kb.digit2Key.wasPressedThisFrame)
+
+            if (down)
             {
-                Choose(2);
+                pick = 2;
+                DrawChoices();
+            }
+
+            if (kb.eKey.wasPressedThisFrame)
+            {
+                Choose(pick);
             }
         }
         else if (kb.eKey.wasPressedThisFrame)
@@ -136,11 +152,26 @@ public class DialogueBox : MonoBehaviour
     void ShowChoices()
     {
         choosing = true;
+        pick = 1;
 
-        choiceText1.text = "1. " + current.choice1;
-        choiceText2.text = "2. " + current.choice2;
+        DrawChoices();
 
         choicePanel.SetActive(true);
+    }
+
+    void DrawChoices()
+    {
+        choiceText1.text = "   " + current.choice1;
+        choiceText2.text = "   " + current.choice2;
+
+        if (pick == 1)
+        {
+            choiceText1.text = "> " + current.choice1;
+        }
+        else
+        {
+            choiceText2.text = "> " + current.choice2;
+        }
     }
 
     void Choose(int number)
