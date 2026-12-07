@@ -3915,6 +3915,13 @@ MonoBehaviour:
   isOpen: 0
   nearTalk: {fileID: 0}
   nearDoor: {fileID: 0}
+  activationTalk: {fileID: 1984710504}
+  enemiesToActivate:
+  - {fileID: 38137459}
+  - {fileID: 1016771829}
+  - {fileID: 1332769091}
+  - {fileID: 441698241}
+  - {fileID: 469757243}
 --- !u!1 &373277648
 GameObject:
   m_ObjectHideFlags: 0
