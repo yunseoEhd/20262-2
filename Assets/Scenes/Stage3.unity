@@ -2122,6 +2122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDefeatTracker
   targetTalk: {fileID: 1938379897}
+  afterDefeatTalk: {fileID: 0}
 --- !u!4 &146393348
 Transform:
   m_ObjectHideFlags: 0
@@ -2577,6 +2578,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  battleTalk: {fileID: 0}
+  battleAfterTalk: {fileID: 0}
 --- !u!114 &349761851
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3012,6 +3015,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 0}
@@ -5143,6 +5149,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
     m_PersistentCalls:
       m_Calls: []
   prompt: {fileID: 0}
@@ -7783,6 +7792,9 @@ MonoBehaviour:
   onChoice2:
     m_PersistentCalls:
       m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 0}
   dialogueBox: {fileID: 349761850}
   itemPanel: {fileID: 0}
@@ -7886,6 +7898,80 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1403871591}
   m_CullTransparentMesh: 1
+--- !u!1 &1566752875
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1566752877}
+  - component: {fileID: 1566752876}
+  m_Layer: 0
+  m_Name: ArrivalTalk
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1566752876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1566752875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 573f32d495614e0438f06a07faea55fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Talk
+  lines:
+  - speaker: "\uCD5C\uBBF8\uB0A8"
+    text: "(\uBA38\uB9AC\uAC00 \uAE68\uC9C8 \uB4EF\uC774 \uC544\uD504\uB2E4.)"
+    portrait: {fileID: 0}
+    fontSize: 0
+  - speaker: "\uCD5C\uBBF8\uB0A8"
+    text: "(\uC5EC\uAE34... \uBCF4\uAC74\uC2E4? \uB4A4\uC5D0\uC11C \uACF5\uACA9\uB2F9\uD558\uACE0
+      \uC4F0\uB7EC\uC9C4 \uAC74\uAC00.)"
+    portrait: {fileID: 0}
+    fontSize: 0
+  - speaker: "\uCD5C\uBBF8\uB0A8"
+    text: "(\uADF8 \uB140\uC11D\uC774 \uAE30\uB2E4\uB9AC\uACE0 \uC788\uC744 \uAC70\uC57C.
+      \uAD1C\uCC2E\uC740 \uAC70 \uAC19\uC73C\uB2C8 \uC5BC\uB978 \uAC00\uC790.)"
+    portrait: {fileID: 0}
+    fontSize: 0
+  choice1: 
+  choice2: 
+  onChoice1:
+    m_PersistentCalls:
+      m_Calls: []
+  onChoice2:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
+  prompt: {fileID: 0}
+  dialogueBox: {fileID: 349761850}
+  itemPanel: {fileID: 0}
+  linesAfterExit: []
+--- !u!4 &1566752877
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1566752875}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1717043739}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1607332125
 GameObject:
   m_ObjectHideFlags: 0
@@ -8082,6 +8168,89 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 112003126}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1717043736
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1717043739}
+  - component: {fileID: 1717043738}
+  - component: {fileID: 1717043737}
+  m_Layer: 0
+  m_Name: OutsideArrival
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1717043737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717043736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6efe8563fd3446149a1e98b1cc0879bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutsideArrival
+  arrivalTalk: {fileID: 1566752876}
+--- !u!58 &1717043738
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717043736}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 1.5
+--- !u!4 &1717043739
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717043736}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.5, y: 2.59, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1566752877}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1787174465
@@ -8538,7 +8707,7 @@ Transform:
   m_GameObject: {fileID: 1898041130}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.51, y: -15.36, z: 0}
+  m_LocalPosition: {x: -5.5, y: -0.82, z: 0}
   m_LocalScale: {x: 2.8083, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8556,7 +8725,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb87ecc7ff05b0744892338eba787428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneMove
-  sceneName: stage3
+  sceneName: stage3-2
 --- !u!61 &1898041133
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8775,7 +8944,7 @@ MonoBehaviour:
   lines:
   - speaker: "\uC120\uC0DD\uB2D8"
     text: "\uBBF8\uB0A8\uC544, \uAD1C\uCC2E\uB2C8?"
-    portrait: {fileID: 4598611219634025320, guid: eba5d420f34571141919fe7c3b1d273f, type: 3}
+    portrait: {fileID: 218371982468665305, guid: 49fac81bdc6bdde48b9addf92831b242, type: 3}
     fontSize: 0
   - speaker: "\uCD5C\uBBF8\uB0A8"
     text: "\uC81C\uAC00 \uC65C \uC5EC\uAE30\uC5D0..."
@@ -8784,7 +8953,7 @@ MonoBehaviour:
   - speaker: "\uC120\uC0DD\uB2D8"
     text: "\uBB50\uAE34... \uB610 \uC720\uB3C4\uBD80 \uC560\uB4E4\uC774 \uB110 \uB530\uB77C\uB2E4\uB2C8\uB2E4\uAC00
       \uC2EC\uD558\uAC8C \uAD34\uB86D\uD78C \uAC70\uC9C0."
-    portrait: {fileID: 4598611219634025320, guid: eba5d420f34571141919fe7c3b1d273f, type: 3}
+    portrait: {fileID: 218371982468665305, guid: 49fac81bdc6bdde48b9addf92831b242, type: 3}
     fontSize: 0
   - speaker: "\uCD5C\uBBF8\uB0A8"
     text: "\uC720\uB3C4\uBD80 \uC560\uB4E4\uC774\uC694?"
@@ -8794,13 +8963,13 @@ MonoBehaviour:
     text: "\uBA38\uB9AC\uB294 \uAD1C\uCC2E\uC544? \uC57C\uAD6C \uBC29\uB9DD\uC774\uB85C
       \uB9DE\uC558\uC73C\uB2C8 \uC9C0\uAE08\uC740 \uAD1C\uCC2E\uC544\uB3C4 \uB098\uC911\uC5D0
       \uBB38\uC81C\uAC00 \uC0DD\uAE38\uC9C0\uB3C4 \uBAB0\uB77C.  "
-    portrait: {fileID: 4598611219634025320, guid: eba5d420f34571141919fe7c3b1d273f, type: 3}
+    portrait: {fileID: 218371982468665305, guid: 49fac81bdc6bdde48b9addf92831b242, type: 3}
     fontSize: 0
   - speaker: "\uC120\uC0DD\uB2D8"
     text: "\uC624\uB298\uC740 \uC870\uD1F4 \uCC98\uB9AC\uD574 \uC904 \uD14C\uB2C8
       \uC900\uBE44\uD558\uACE0 \uB098\uC624\uB834. \uC120\uC0DD\uB2D8\uC774\uB791
       \uBCD1\uC6D0\uC5D0 \uAC00\uBCF4\uC790. "
-    portrait: {fileID: 4598611219634025320, guid: eba5d420f34571141919fe7c3b1d273f, type: 3}
+    portrait: {fileID: 218371982468665305, guid: 49fac81bdc6bdde48b9addf92831b242, type: 3}
     fontSize: 0
   - speaker: "\uCD5C\uBBF8\uB0A8"
     text: "(\uC57C\uAD6C \uBC29\uB9DD\uC774? \uBB54\uAC00 \uC774\uC0C1\uD574...)  "
@@ -8838,6 +9007,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onEnd:
+    m_PersistentCalls:
+      m_Calls: []
   prompt: {fileID: 1250591036}
   dialogueBox: {fileID: 349761850}
   itemPanel: {fileID: 0}
@@ -8916,7 +9088,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.875, y: 1}
+    oldSize: {x: 1, y: 1}
     newSize: {x: 74.6875, y: 76.3125}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -8973,7 +9145,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -7302525108190638194, guid: 001b7b57a26b97e4ea236d486e85f98a, type: 3}
+  m_Sprite: {fileID: -1254566667696149288, guid: e2c4f760e13ae7941af08c4151567b00, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9853,3 +10025,4 @@ SceneRoots:
   - {fileID: 1898041131}
   - {fileID: 2143186099}
   - {fileID: 266191201}
+  - {fileID: 1717043739}

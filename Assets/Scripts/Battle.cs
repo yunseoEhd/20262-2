@@ -15,6 +15,9 @@ public class Battle : MonoBehaviour
 
     private float restTimer = 0f;
 
+    // 전투에서 패배하지 않고 승리했는지 확인
+    public bool battleCleared = false;
+
     void Update()
     {
         restTimer -= Time.deltaTime;
@@ -22,6 +25,11 @@ public class Battle : MonoBehaviour
 
     void OnCollisionStay2D(Collision2D collision)
     {
+        if (battleCleared)
+        {
+            return;
+        }
+
         bool isPlayer = collision.gameObject.CompareTag("Player");
 
         if (!isPlayer || restTimer > 0f || screen.inBattle)
@@ -29,24 +37,53 @@ public class Battle : MonoBehaviour
             return;
         }
 
-        // Enemy 스크립트가 있는 적인지 확인
+        // 선생님은 접촉만으로 전투하지 않음
+        if (enemyName == "선생님")
+        {
+            return;
+        }
+
         Enemy enemyMovement = GetComponent<Enemy>();
 
-        // 추적 활성화 전에는 전투 시작 금지
         if (enemyMovement != null && !enemyMovement.CanStartBattle)
         {
             return;
         }
 
-        // 전투 시작
         screen.StartBattle(this);
     }
 
     public void Fight()
     {
+        if (battleCleared)
+        {
+            return;
+        }
+
         Enemy enemyMovement = GetComponent<Enemy>();
 
         if (enemyMovement != null && !enemyMovement.CanStartBattle)
+        {
+            return;
+        }
+
+        screen.StartBattle(this);
+    }
+
+    public void StartBattleImmediately()
+    {
+        if (battleCleared)
+        {
+            return;
+        }
+
+        if (screen == null)
+        {
+            Debug.LogWarning(enemyName + "의 BattleScreen이 연결되지 않았습니다.");
+            return;
+        }
+
+        if (screen.inBattle)
         {
             return;
         }

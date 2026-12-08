@@ -25,6 +25,10 @@ public class DialogueBox : MonoBehaviour
     public Talk activationTalk;
     public Enemy[] enemiesToActivate;
 
+    // 대화가 끝나면 바로 전투할 NPC
+    public Talk battleTalk;
+    public Battle battleAfterTalk;
+
     private Talk current;
     private int index = 0;
     private bool choosing = false;
@@ -179,6 +183,8 @@ public class DialogueBox : MonoBehaviour
 
         Close(false);
 
+        if (chosen == null) return;
+
         if (number == 1)
         {
             chosen.onChoice1.Invoke();
@@ -188,15 +194,14 @@ public class DialogueBox : MonoBehaviour
             chosen.onChoice2.Invoke();
         }
 
-        if (chosen != null)
-        {
-            chosen.OnDialogueFinished();
+        chosen.OnDialogueFinished();
 
-            CheckEnemyActivation(chosen);
-        }
+        CheckEnemyActivation(chosen);
+
+        StartBattleIfTarget(chosen);
     }
 
-    // 특정 NPC와 대화했는지 확인하고 모든 적의 추적 활성화
+    // 특정 NPC와 대화했는지 확인하고 적들의 추적 활성화
     void CheckEnemyActivation(Talk finishedTalk)
     {
         if (finishedTalk == activationTalk)
@@ -211,6 +216,15 @@ public class DialogueBox : MonoBehaviour
                     }
                 }
             }
+        }
+    }
+
+    // 지정한 NPC의 대화가 끝났다면 전투 시작
+    void StartBattleIfTarget(Talk finishedTalk)
+    {
+        if (finishedTalk == battleTalk && battleAfterTalk != null)
+        {
+            battleAfterTalk.StartBattleImmediately();
         }
     }
 
@@ -242,6 +256,8 @@ public class DialogueBox : MonoBehaviour
             finishedTalk.OnDialogueFinished();
 
             CheckEnemyActivation(finishedTalk);
+
+            StartBattleIfTarget(finishedTalk);
         }
     }
 }

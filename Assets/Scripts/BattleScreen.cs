@@ -22,6 +22,12 @@ public class BattleScreen : MonoBehaviour
 
     public void StartBattle(Battle target)
     {
+        // 이미 처치한 적은 전투 시작 불가
+        if (target.battleCleared)
+        {
+            return;
+        }
+
         enemy = target;
         enemyHp = enemy.hp;
         enemyImage.sprite = enemy.picture;
@@ -94,44 +100,63 @@ public class BattleScreen : MonoBehaviour
             // 승리 이벤트 실행
             defeatedEnemy.onWin.Invoke();
 
-            // 적의 추적 중지
-            Enemy enemyMovement = defeatedEnemy.GetComponent<Enemy>();
-
-            if (enemyMovement != null)
+            // 선생님 전용 처리
+            if (defeatedEnemy.enemyName == "선생님")
             {
-                enemyMovement.enabled = false;
+                Talk teacherTalk = defeatedEnemy.GetComponent<Talk>();
+
+                if (teacherTalk != null)
+                {
+                    // 전투 승리 후 대사로 변경
+                    teacherTalk.ChangeToAfterExitLines();
+                }
+
+                // 선생님 전투 완료 표시
+                defeatedEnemy.battleCleared = true;
+
+                // 선생님 캐릭터와 대화 기능은 유지
+                // Battle 컴포넌트만 비활성화
+                defeatedEnemy.enabled = false;
             }
-
-            // 적의 충돌 기능 중지
-            Collider2D enemyCollider =
-                defeatedEnemy.GetComponent<Collider2D>();
-
-            if (enemyCollider != null)
+            else
             {
-                enemyCollider.enabled = false;
+                // 기존 적들의 처리 유지 (Stage2 포함)
+
+                Enemy enemyMovement =
+                    defeatedEnemy.GetComponent<Enemy>();
+
+                if (enemyMovement != null)
+                {
+                    enemyMovement.enabled = false;
+                }
+
+                Collider2D enemyCollider =
+                    defeatedEnemy.GetComponent<Collider2D>();
+
+                if (enemyCollider != null)
+                {
+                    enemyCollider.enabled = false;
+                }
+
+                SpriteRenderer enemySprite =
+                    defeatedEnemy.GetComponent<SpriteRenderer>();
+
+                if (enemySprite != null)
+                {
+                    enemySprite.enabled = false;
+                }
+
+                Rigidbody2D enemyRb =
+                    defeatedEnemy.GetComponent<Rigidbody2D>();
+
+                if (enemyRb != null)
+                {
+                    enemyRb.linearVelocity = Vector2.zero;
+                    enemyRb.simulated = false;
+                }
+
+                defeatedEnemy.enabled = false;
             }
-
-            // 적의 그림자 숨기기
-            SpriteRenderer enemySprite =
-                defeatedEnemy.GetComponent<SpriteRenderer>();
-
-            if (enemySprite != null)
-            {
-                enemySprite.enabled = false;
-            }
-
-            // 물리 이동 중지
-            Rigidbody2D enemyRb =
-                defeatedEnemy.GetComponent<Rigidbody2D>();
-
-            if (enemyRb != null)
-            {
-                enemyRb.linearVelocity = Vector2.zero;
-                enemyRb.simulated = false;
-            }
-
-            // 다시 전투가 시작되지 않도록 Battle 비활성화
-            defeatedEnemy.enabled = false;
         }
         else
         {
