@@ -902,13 +902,17 @@ MonoBehaviour:
       \uBAA8\uB450\uAC00 \uB0A0 \uC6D0\uD55C\uB2E4."
     portrait: {fileID: 6967647717261616577, guid: f9f405b20ce6f49408f7acb0c90f796a, type: 3}
     fontSize: 0
-  - speaker: 
+  - speaker: "\uCD5C\uBBF8\uB0A8"
     text: "\uBBF8\uB0A8\uC758 \uC0B6\uC740 \uC6D0\uB798 \uADF8\uB7F0 \uAC70\uACA0\uC9C0..."
     portrait: {fileID: 0}
     fontSize: 0
-  - speaker: 
+  - speaker: "\uCD5C\uBBF8\uB0A8"
     text: "\uC774\uB7F0 \uB098\uC5D0\uAC8C\uB3C4 \uC88B\uC544\uD558\uB294 \uB140\uC11D
       \uD558\uB098\uCBE4\uC740 \uC874\uC7AC\uD55C\uB2E4. \uADF8\uAC74 \uBC14\uB85C..."
+    portrait: {fileID: 0}
+    fontSize: 0
+  - speaker: ???
+    text: "\uBBF8\uB0A8\uC544~ \uADF8\uB9CC \uC77C\uC5B4\uB098!"
     portrait: {fileID: 0}
     fontSize: 0
   picture: {fileID: 733529500}
