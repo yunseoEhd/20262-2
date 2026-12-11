@@ -12,19 +12,19 @@ public class Talk : MonoBehaviour
     public UnityEvent onChoice1;
     public UnityEvent onChoice2;
 
-    // 대화가 끝났을 때 실행하는 이벤트
     public UnityEvent onEnd = new UnityEvent();
 
     public GameObject prompt;
     public DialogueBox dialogueBox;
 
-    // 조사할 때 보여줄 이미지 패널
     public GameObject itemPanel;
 
-    // 기존 출구 대사 변경 기능 유지
     public DialogueLine[] linesAfterExit;
+    public DialogueLine[] linesAfterSecondWin;
 
-    // 교수님 방식: 다른 Talk의 대사와 선택지를 가져오기
+    [Header("두 번째 승리 후 캐릭터 숨기기")]
+    public bool hideAfterSecondWinDialogue = false;
+
     public void ChangeTo(Talk next)
     {
         if (next == null)
@@ -46,7 +46,6 @@ public class Talk : MonoBehaviour
         Debug.Log(gameObject.name + "의 대사가 변경되었습니다.");
     }
 
-    // 기존 출구 대사 변경 기능
     public void ChangeToAfterExitLines()
     {
         if (linesAfterExit != null && linesAfterExit.Length > 0)
@@ -58,7 +57,23 @@ public class Talk : MonoBehaviour
         }
     }
 
-    // 대화 시작
+    public void ChangeToAfterSecondWinLines()
+    {
+        if (linesAfterSecondWin != null && linesAfterSecondWin.Length > 0)
+        {
+            lines = linesAfterSecondWin;
+
+            choice1 = "";
+            choice2 = "";
+
+            Debug.Log(gameObject.name + "의 두 번째 승리 후 대사로 변경되었습니다.");
+        }
+        else
+        {
+            Debug.LogWarning(gameObject.name + "의 Lines After Second Win이 비어 있습니다.");
+        }
+    }
+
     public void Say()
     {
         if (dialogueBox != null)
@@ -71,7 +86,6 @@ public class Talk : MonoBehaviour
         }
     }
 
-    // 대화가 끝났을 때 호출
     public void OnDialogueFinished()
     {
         Pickup pickup = GetComponent<Pickup>();
@@ -80,36 +94,73 @@ public class Talk : MonoBehaviour
         {
             pickup.Collect();
         }
+
+        // 두 번째 승리 대사가 끝났을 때 캐릭터 숨기기
+        if (hideAfterSecondWinDialogue)
+        {
+            hideAfterSecondWinDialogue = false;
+
+            SpriteRenderer sr = GetComponent<SpriteRenderer>();
+
+            if (sr != null)
+                sr.enabled = false;
+
+            Enemy enemyMovement = GetComponent<Enemy>();
+
+            if (enemyMovement != null)
+                enemyMovement.enabled = false;
+
+            Battle battle = GetComponent<Battle>();
+
+            if (battle != null)
+                battle.battleCleared = true;
+
+            Collider2D[] colliders =
+                GetComponents<Collider2D>();
+
+            foreach (Collider2D col in colliders)
+                col.enabled = false;
+
+            Rigidbody2D rb = GetComponent<Rigidbody2D>();
+
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector2.zero;
+                rb.simulated = false;
+            }
+
+            if (prompt != null)
+                prompt.SetActive(false);
+
+            if (dialogueBox != null &&
+                dialogueBox.nearTalk == this)
+            {
+                dialogueBox.nearTalk = null;
+            }
+        }
     }
 
-    // 플레이어가 대화 범위에 들어왔을 때
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
             if (prompt != null)
-            {
                 prompt.SetActive(true);
-            }
 
             if (dialogueBox != null)
-            {
                 dialogueBox.nearTalk = this;
-            }
         }
     }
 
-    // 플레이어가 대화 범위에서 나갔을 때
     void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
             if (prompt != null)
-            {
                 prompt.SetActive(false);
-            }
 
-            if (dialogueBox != null && dialogueBox.nearTalk == this)
+            if (dialogueBox != null &&
+                dialogueBox.nearTalk == this)
             {
                 dialogueBox.nearTalk = null;
             }

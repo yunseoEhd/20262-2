@@ -3658,6 +3658,8 @@ MonoBehaviour:
   dialogueBox: {fileID: 349761850}
   itemPanel: {fileID: 0}
   linesAfterExit: []
+  linesAfterSecondWin: []
+  hideAfterSecondWinDialogue: 0
 --- !u!4 &558842107
 Transform:
   m_ObjectHideFlags: 0
@@ -4025,7 +4027,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 709, y: -446}
+  m_AnchoredPosition: {x: 709, y: -380}
   m_SizeDelta: {x: 1200, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &680551022
@@ -5414,6 +5416,8 @@ MonoBehaviour:
   dialogueBox: {fileID: 349761850}
   itemPanel: {fileID: 0}
   linesAfterExit: []
+  linesAfterSecondWin: []
+  hideAfterSecondWinDialogue: 0
 --- !u!4 &1252336988
 Transform:
   m_ObjectHideFlags: 0
@@ -8055,6 +8059,8 @@ MonoBehaviour:
   dialogueBox: {fileID: 349761850}
   itemPanel: {fileID: 0}
   linesAfterExit: []
+  linesAfterSecondWin: []
+  hideAfterSecondWinDialogue: 0
 --- !u!4 &1387843746
 Transform:
   m_ObjectHideFlags: 0
@@ -8173,6 +8179,8 @@ MonoBehaviour:
   dialogueBox: {fileID: 349761850}
   itemPanel: {fileID: 0}
   linesAfterExit: []
+  linesAfterSecondWin: []
+  hideAfterSecondWinDialogue: 0
 --- !u!114 &1438842832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9420,6 +9428,8 @@ MonoBehaviour:
       \uC804\uC5D0 \uC5BC\uB978 \uC790\uB9AC\uB97C \uB728\uC790.)"
     portrait: {fileID: 0}
     fontSize: 0
+  linesAfterSecondWin: []
+  hideAfterSecondWinDialogue: 0
 --- !u!58 &1938379898
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -9599,8 +9609,19 @@ MonoBehaviour:
   onWin:
     m_PersistentCalls:
       m_Calls: []
+  onFirstWin:
+    m_PersistentCalls:
+      m_Calls: []
   screen: {fileID: 349761851}
   battleCleared: 0
+  battleOnlyAfterTalk: 0
+  secondFormSprite: {fileID: 0}
+  secondFormBattlePicture: {fileID: 0}
+  secondFormHp: 20
+  secondFormAttack: 5
+  waitingForSecondBattle: 0
+  secondBattleStarted: 0
+  secondFormActive: 0
 --- !u!1 &1985428121
 GameObject:
   m_ObjectHideFlags: 0
@@ -9792,7 +9813,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 15, y: 303}
+  m_AnchoredPosition: {x: 15, y: 243}
   m_SizeDelta: {x: 1200, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1990217367

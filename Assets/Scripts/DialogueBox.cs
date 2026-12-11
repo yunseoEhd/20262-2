@@ -21,39 +21,38 @@ public class DialogueBox : MonoBehaviour
     public Talk nearTalk;
     public Door nearDoor;
 
-    // 특정 NPC와 대화하면 추적을 시작할 적들
     public Talk activationTalk;
     public Enemy[] enemiesToActivate;
 
-    // 대화가 끝나면 바로 전투할 NPC
     public Talk battleTalk;
     public Battle battleAfterTalk;
 
     private Talk current;
     private int index = 0;
     private bool choosing = false;
-
     private int pick = 1;
 
     private float defaultBodyFontSize;
+
+    private bool battleAlreadyStarted = false;
 
     void Awake()
     {
         defaultBodyFontSize = bodyText.fontSize;
 
         if (portraitImage != null)
-        {
             portraitImage.gameObject.SetActive(false);
-        }
     }
 
     void Update()
     {
-        if (Time.timeScale == 0f) { return; }
+        if (Time.timeScale == 0f)
+            return;
 
         Keyboard kb = Keyboard.current;
 
-        if (kb == null) return;
+        if (kb == null)
+            return;
 
         if (choosing)
         {
@@ -73,24 +72,16 @@ public class DialogueBox : MonoBehaviour
             }
 
             if (kb.eKey.wasPressedThisFrame)
-            {
                 Choose(pick);
-            }
         }
         else if (kb.eKey.wasPressedThisFrame)
         {
             if (isOpen)
-            {
                 Next();
-            }
             else if (nearTalk != null)
-            {
                 Open(nearTalk);
-            }
             else if (nearDoor != null)
-            {
                 nearDoor.Use();
-            }
         }
     }
 
@@ -103,9 +94,7 @@ public class DialogueBox : MonoBehaviour
         panel.SetActive(true);
 
         if (current.itemPanel != null)
-        {
             current.itemPanel.SetActive(true);
-        }
 
         ShowLine();
     }
@@ -118,9 +107,7 @@ public class DialogueBox : MonoBehaviour
         bodyText.fontSize = defaultBodyFontSize;
 
         if (current.lines[index].fontSize > 0)
-        {
             bodyText.fontSize = current.lines[index].fontSize;
-        }
 
         Sprite face = current.lines[index].portrait;
 
@@ -133,9 +120,7 @@ public class DialogueBox : MonoBehaviour
         bool last = index == current.lines.Length - 1;
 
         if (last && current.choice1 != "")
-        {
             ShowChoices();
-        }
     }
 
     void Next()
@@ -143,13 +128,9 @@ public class DialogueBox : MonoBehaviour
         index += 1;
 
         if (index < current.lines.Length)
-        {
             ShowLine();
-        }
         else
-        {
             Close();
-        }
     }
 
     void ShowChoices()
@@ -168,13 +149,9 @@ public class DialogueBox : MonoBehaviour
         choiceText2.text = "   " + current.choice2;
 
         if (pick == 1)
-        {
             choiceText1.text = "> " + current.choice1;
-        }
         else
-        {
             choiceText2.text = "> " + current.choice2;
-        }
     }
 
     void Choose(int number)
@@ -183,25 +160,20 @@ public class DialogueBox : MonoBehaviour
 
         Close(false);
 
-        if (chosen == null) return;
+        if (chosen == null)
+            return;
 
         if (number == 1)
-        {
             chosen.onChoice1.Invoke();
-        }
         else
-        {
             chosen.onChoice2.Invoke();
-        }
 
         chosen.OnDialogueFinished();
 
         CheckEnemyActivation(chosen);
-
         StartBattleIfTarget(chosen);
     }
 
-    // 특정 NPC와 대화했는지 확인하고 적들의 추적 활성화
     void CheckEnemyActivation(Talk finishedTalk)
     {
         if (finishedTalk == activationTalk)
@@ -211,24 +183,30 @@ public class DialogueBox : MonoBehaviour
                 foreach (Enemy enemy in enemiesToActivate)
                 {
                     if (enemy != null)
-                    {
                         enemy.ActivateChase();
-                    }
                 }
             }
         }
     }
 
-    // 지정한 NPC의 대화가 끝났다면 전투 시작
     void StartBattleIfTarget(Talk finishedTalk)
     {
-        if (finishedTalk == battleTalk && battleAfterTalk != null)
+        if (finishedTalk != battleTalk || battleAfterTalk == null)
+            return;
+
+        // 첫 번째 대화가 끝나면 첫 번째 전투 시작
+        if (!battleAlreadyStarted)
         {
+            battleAlreadyStarted = true;
             battleAfterTalk.StartBattleImmediately();
+        }
+        // 첫 번째 승리 후 대사가 끝나면 부활 및 두 번째 전투
+        else if (battleAfterTalk.waitingForSecondBattle)
+        {
+            battleAfterTalk.ReviveForSecondBattle();
         }
     }
 
-    // 대화 종료
     void Close(bool notifyTalk = true)
     {
         Talk finishedTalk = current;
@@ -240,14 +218,10 @@ public class DialogueBox : MonoBehaviour
         choicePanel.SetActive(false);
 
         if (current != null && current.itemPanel != null)
-        {
             current.itemPanel.SetActive(false);
-        }
 
         if (portraitImage != null)
-        {
             portraitImage.gameObject.SetActive(false);
-        }
 
         current = null;
 
@@ -256,7 +230,6 @@ public class DialogueBox : MonoBehaviour
             finishedTalk.OnDialogueFinished();
 
             CheckEnemyActivation(finishedTalk);
-
             StartBattleIfTarget(finishedTalk);
         }
     }

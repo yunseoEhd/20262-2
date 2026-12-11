@@ -11,12 +11,28 @@ public class Battle : MonoBehaviour
     public int attack = 2;
 
     public UnityEvent onWin;
+    public UnityEvent onFirstWin;
     public BattleScreen screen;
 
     private float restTimer = 0f;
 
-    // 전투에서 패배하지 않고 승리했는지 확인
     public bool battleCleared = false;
+    public bool battleOnlyAfterTalk = false;
+
+    [Header("여학생 C 2차 전투 설정")]
+    public Sprite secondFormSprite;
+    public Sprite secondFormBattlePicture;
+    public int secondFormHp = 20;
+    public int secondFormAttack = 5;
+
+    [HideInInspector]
+    public bool waitingForSecondBattle = false;
+
+    [HideInInspector]
+    public bool secondBattleStarted = false;
+
+    [HideInInspector]
+    public bool secondFormActive = false;
 
     void Update()
     {
@@ -26,29 +42,20 @@ public class Battle : MonoBehaviour
     void OnCollisionStay2D(Collision2D collision)
     {
         if (battleCleared)
-        {
             return;
-        }
 
         bool isPlayer = collision.gameObject.CompareTag("Player");
 
-        if (!isPlayer || restTimer > 0f || screen.inBattle)
-        {
+        if (!isPlayer || restTimer > 0f || screen == null || screen.inBattle)
             return;
-        }
 
-        // 선생님은 접촉만으로 전투하지 않음
-        if (enemyName == "선생님")
-        {
+        if (battleOnlyAfterTalk)
             return;
-        }
 
         Enemy enemyMovement = GetComponent<Enemy>();
 
         if (enemyMovement != null && !enemyMovement.CanStartBattle)
-        {
             return;
-        }
 
         screen.StartBattle(this);
     }
@@ -56,39 +63,69 @@ public class Battle : MonoBehaviour
     public void Fight()
     {
         if (battleCleared)
-        {
             return;
-        }
 
         Enemy enemyMovement = GetComponent<Enemy>();
 
         if (enemyMovement != null && !enemyMovement.CanStartBattle)
-        {
             return;
-        }
 
         screen.StartBattle(this);
     }
 
     public void StartBattleImmediately()
     {
-        if (battleCleared)
-        {
+        if (battleCleared || screen == null)
             return;
-        }
-
-        if (screen == null)
-        {
-            Debug.LogWarning(enemyName + "의 BattleScreen이 연결되지 않았습니다.");
-            return;
-        }
 
         if (screen.inBattle)
-        {
             return;
-        }
 
         screen.StartBattle(this);
+    }
+
+    public void ReviveForSecondBattle()
+    {
+        if (secondBattleStarted || !waitingForSecondBattle)
+            return;
+
+        secondBattleStarted = true;
+        waitingForSecondBattle = false;
+        secondFormActive = true;
+
+        hp = secondFormHp;
+        attack = secondFormAttack;
+
+        // 맵 캐릭터 스프라이트 변경
+        SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>(true);
+
+        if (sr != null && secondFormSprite != null)
+        {
+            sr.sprite = secondFormSprite;
+            sr.enabled = true;
+        }
+
+        Enemy enemyMovement = GetComponent<Enemy>();
+
+        if (enemyMovement != null)
+            enemyMovement.enabled = true;
+
+        Collider2D[] colliders = GetComponents<Collider2D>();
+
+        foreach (Collider2D col in colliders)
+            col.enabled = true;
+
+        Rigidbody2D enemyRb = GetComponent<Rigidbody2D>();
+
+        if (enemyRb != null)
+        {
+            enemyRb.simulated = true;
+            enemyRb.linearVelocity = Vector2.zero;
+        }
+
+        battleCleared = false;
+
+        StartBattleImmediately();
     }
 
     public void Rest()

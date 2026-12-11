@@ -3024,6 +3024,8 @@ MonoBehaviour:
   dialogueBox: {fileID: 349761850}
   itemPanel: {fileID: 0}
   linesAfterExit: []
+  linesAfterSecondWin: []
+  hideAfterSecondWinDialogue: 0
 --- !u!4 &558842107
 Transform:
   m_ObjectHideFlags: 0
@@ -3711,7 +3713,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 709, y: -446}
+  m_AnchoredPosition: {x: 709, y: -375}
   m_SizeDelta: {x: 1200, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &829609339
@@ -4961,7 +4963,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 15, y: 303}
+  m_AnchoredPosition: {x: 15, y: 244}
   m_SizeDelta: {x: 1200, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1249519780
@@ -5158,6 +5160,8 @@ MonoBehaviour:
   dialogueBox: {fileID: 349761850}
   itemPanel: {fileID: 0}
   linesAfterExit: []
+  linesAfterSecondWin: []
+  hideAfterSecondWinDialogue: 0
 --- !u!4 &1252336988
 Transform:
   m_ObjectHideFlags: 0
@@ -7799,6 +7803,8 @@ MonoBehaviour:
   dialogueBox: {fileID: 349761850}
   itemPanel: {fileID: 0}
   linesAfterExit: []
+  linesAfterSecondWin: []
+  hideAfterSecondWinDialogue: 0
 --- !u!4 &1387843746
 Transform:
   m_ObjectHideFlags: 0
@@ -7831,7 +7837,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1403871592
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7957,6 +7963,8 @@ MonoBehaviour:
   dialogueBox: {fileID: 349761850}
   itemPanel: {fileID: 0}
   linesAfterExit: []
+  linesAfterSecondWin: []
+  hideAfterSecondWinDialogue: 0
 --- !u!4 &1566752877
 Transform:
   m_ObjectHideFlags: 0
@@ -8726,6 +8734,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneMove
   sceneName: stage3-2
+  resetData: 0
 --- !u!61 &1898041133
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9014,6 +9023,8 @@ MonoBehaviour:
   dialogueBox: {fileID: 349761850}
   itemPanel: {fileID: 0}
   linesAfterExit: []
+  linesAfterSecondWin: []
+  hideAfterSecondWinDialogue: 0
 --- !u!58 &1938379898
 CircleCollider2D:
   m_ObjectHideFlags: 0
