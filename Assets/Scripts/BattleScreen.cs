@@ -13,12 +13,28 @@ public class BattleScreen : MonoBehaviour
     public TMP_Text[] menuTexts;
     public BattleAction[] actions;
     public PlayerStats playerStats;
+    public Inventory inventory;
+
+    [Header("전투 메뉴 이동 효과음")]
+    public AudioSource cursorAudioSource;
+
+    [Header("공격 타격 효과음")]
+    public AudioSource attackAudioSource;
+
+    [Header("물약 마시는 효과음")]
+    public AudioSource potionAudioSource;
+
+    [Header("전투 BGM 설정")]
+    public AudioSource normalBGM;
+    public AudioSource battleBGM;
+
     public int potionHeal = 5;
     public bool inBattle = false;
 
     private Battle enemy;
     private int enemyHp;
-    private int cursor = 0, startFrame = 0;
+    private int cursor = 0;
+    private int startFrame = 0;
 
     public void StartBattle(Battle target)
     {
@@ -28,18 +44,21 @@ public class BattleScreen : MonoBehaviour
         enemy = target;
         enemyHp = enemy.hp;
 
-        if (enemy.secondFormActive &&
-            enemy.secondFormBattlePicture != null)
-        {
-            enemyImage.sprite = enemy.secondFormBattlePicture;
-        }
-        else
-        {
-            enemyImage.sprite = enemy.picture;
-        }
+        // 전투 시작 시 현재 형태에 맞는 이미지 적용
+        UpdateEnemyImage();
 
         cursor = 0;
         startFrame = Time.frameCount;
+
+        // 전투 BGM으로 변경
+        if (normalBGM != null)
+            normalBGM.Stop();
+
+        if (battleBGM != null)
+        {
+            battleBGM.Stop();
+            battleBGM.Play();
+        }
 
         inBattle = true;
         Time.timeScale = 0f;
@@ -48,6 +67,31 @@ public class BattleScreen : MonoBehaviour
         messageText.text = enemy.startText;
 
         Draw();
+    }
+
+    // 전투 캐릭터 이미지 갱신
+    void UpdateEnemyImage()
+    {
+        if (enemy == null || enemyImage == null)
+            return;
+
+        if (enemy.secondFormActive &&
+            enemy.secondFormBattlePicture != null)
+        {
+            enemyImage.sprite = enemy.secondFormBattlePicture;
+
+            Debug.Log("2차 전투 이미지 적용: " +
+                      enemy.secondFormBattlePicture.name);
+        }
+        else
+        {
+            enemyImage.sprite = enemy.picture;
+
+            Debug.Log("1차 전투 이미지 적용: " +
+                      (enemy.picture != null ? enemy.picture.name : "이미지 없음"));
+        }
+
+        enemyImage.enabled = enemyImage.sprite != null;
     }
 
     void LateUpdate()
@@ -62,13 +106,21 @@ public class BattleScreen : MonoBehaviour
             bool up = kb.upArrowKey.wasPressedThisFrame;
             bool down = kb.downArrowKey.wasPressedThisFrame;
 
+            int previousCursor = cursor;
+
             if (up && cursor > 0)
-                cursor -= 1;
+                cursor--;
 
             if (down && cursor < actions.Length - 1)
-                cursor += 1;
+                cursor++;
 
-            Draw();
+            if (cursor != previousCursor)
+            {
+                if (cursorAudioSource != null)
+                    cursorAudioSource.Play();
+
+                Draw();
+            }
 
             if (kb.eKey.wasPressedThisFrame)
                 actions[cursor].onSelect.Invoke();
@@ -92,6 +144,9 @@ public class BattleScreen : MonoBehaviour
 
     public void Attack()
     {
+        if (attackAudioSource != null)
+            attackAudioSource.Play();
+
         enemyHp -= GameData.attack;
 
         if (enemyHp <= 0)
@@ -100,16 +155,11 @@ public class BattleScreen : MonoBehaviour
 
             End();
 
-            // 기존 승리 이벤트
             defeatedEnemy.onWin.Invoke();
 
-            // 2차 모습이 활성화되기 전의 첫 승리에서만 실행
             if (!defeatedEnemy.secondFormActive)
-            {
                 defeatedEnemy.onFirstWin.Invoke();
-            }
 
-            // 여학생 C 전용 처리
             if (defeatedEnemy.enemyName == "여학생 C")
             {
                 Enemy enemyMovement =
@@ -131,6 +181,22 @@ public class BattleScreen : MonoBehaviour
                 }
                 else
                 {
+                    if (!defeatedEnemy.secondBattleKeyGranted)
+                    {
+                        if (inventory == null)
+                            inventory = FindFirstObjectByType<Inventory>();
+
+                        if (inventory != null)
+                        {
+                            inventory.AddKey();
+                            defeatedEnemy.secondBattleKeyGranted = true;
+                        }
+                        else
+                        {
+                            Debug.LogError("Inventory를 찾을 수 없습니다!");
+                        }
+                    }
+
                     if (studentTalk != null)
                     {
                         studentTalk.ChangeToAfterSecondWinLines();
@@ -140,7 +206,6 @@ public class BattleScreen : MonoBehaviour
                     defeatedEnemy.battleCleared = true;
                 }
             }
-            // 선생님 전용 처리
             else if (defeatedEnemy.enemyName == "선생님")
             {
                 Talk teacherTalk =
@@ -195,8 +260,12 @@ public class BattleScreen : MonoBehaviour
     {
         if (GameData.potions > 0)
         {
+            if (potionAudioSource != null)
+                potionAudioSource.Play();
+
             GameData.potions -= 1;
             playerStats.AddHp(potionHeal);
+
             EnemyTurn("물약으로 체력 회복!");
         }
         else
@@ -226,5 +295,12 @@ public class BattleScreen : MonoBehaviour
         inBattle = false;
         Time.timeScale = 1f;
         panel.SetActive(false);
+
+        // 전투 BGM 종료 후 일반 BGM 재생
+        if (battleBGM != null)
+            battleBGM.Stop();
+
+        if (normalBGM != null && !normalBGM.isPlaying)
+            normalBGM.Play();
     }
 }

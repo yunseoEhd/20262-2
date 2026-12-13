@@ -4,7 +4,9 @@ using UnityEngine.InputSystem;
 
 public class TopDownPlayer : MonoBehaviour
 {
+    [Header("이동 설정")]
     public float moveSpeed = 4f;
+    public float runSpeed = 6f;
     public float frameTime = 0.15f;
 
     public Sprite[] downSprites;
@@ -12,7 +14,7 @@ public class TopDownPlayer : MonoBehaviour
     public Sprite[] leftSprites;
     public Sprite[] rightSprites;
 
-    public DialogueBox dialogueBox; // 대화창 변수 추가
+    public DialogueBox dialogueBox;
 
     private Vector2 moveInput;
     private Vector2 facingDir = Vector2.down;
@@ -42,14 +44,28 @@ public class TopDownPlayer : MonoBehaviour
 
     void Update()
     {
-        // 대화창이 열려 있으면 플레이어 이동 정지
-        if (dialogueBox.isOpen)
+        // 대화창이 열려 있으면 이동 정지
+        if (dialogueBox != null && dialogueBox.isOpen)
         {
             moveInput = Vector2.zero;
         }
 
-        rb.linearVelocity = moveInput * moveSpeed;
+        // Shift 키 확인
+        bool isRunning = false;
 
+        if (Keyboard.current != null)
+        {
+            isRunning =
+                Keyboard.current.leftShiftKey.isPressed ||
+                Keyboard.current.rightShiftKey.isPressed;
+        }
+
+        // 걷기 또는 달리기 속도 적용
+        float currentSpeed = isRunning ? runSpeed : moveSpeed;
+
+        rb.linearVelocity = moveInput * currentSpeed;
+
+        // 방향에 따른 스프라이트 설정
         if (facingDir.y > 0)
         {
             currentSprites = upSprites;
@@ -67,6 +83,7 @@ public class TopDownPlayer : MonoBehaviour
             currentSprites = rightSprites;
         }
 
+        // 걷기 애니메이션
         if (moveInput != Vector2.zero)
         {
             frameTimer -= Time.deltaTime;
@@ -87,6 +104,9 @@ public class TopDownPlayer : MonoBehaviour
             frameIndex = 0;
         }
 
-        sr.sprite = currentSprites[frameIndex];
+        if (currentSprites != null && currentSprites.Length > 0)
+        {
+            sr.sprite = currentSprites[frameIndex];
+        }
     }
 }

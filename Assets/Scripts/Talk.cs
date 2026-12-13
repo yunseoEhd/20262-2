@@ -34,13 +34,10 @@ public class Talk : MonoBehaviour
         }
 
         lines = next.lines;
-
         choice1 = next.choice1;
         choice2 = next.choice2;
-
         onChoice1 = next.onChoice1;
         onChoice2 = next.onChoice2;
-
         onEnd = next.onEnd;
 
         Debug.Log(gameObject.name + "의 대사가 변경되었습니다.");
@@ -51,7 +48,6 @@ public class Talk : MonoBehaviour
         if (linesAfterExit != null && linesAfterExit.Length > 0)
         {
             lines = linesAfterExit;
-
             choice1 = "";
             choice2 = "";
         }
@@ -62,7 +58,6 @@ public class Talk : MonoBehaviour
         if (linesAfterSecondWin != null && linesAfterSecondWin.Length > 0)
         {
             lines = linesAfterSecondWin;
-
             choice1 = "";
             choice2 = "";
 
@@ -95,7 +90,6 @@ public class Talk : MonoBehaviour
             pickup.Collect();
         }
 
-        // 두 번째 승리 대사가 끝났을 때 캐릭터 숨기기
         if (hideAfterSecondWinDialogue)
         {
             hideAfterSecondWinDialogue = false;
@@ -115,8 +109,7 @@ public class Talk : MonoBehaviour
             if (battle != null)
                 battle.battleCleared = true;
 
-            Collider2D[] colliders =
-                GetComponents<Collider2D>();
+            Collider2D[] colliders = GetComponents<Collider2D>();
 
             foreach (Collider2D col in colliders)
                 col.enabled = false;
@@ -138,6 +131,9 @@ public class Talk : MonoBehaviour
                 dialogueBox.nearTalk = null;
             }
         }
+
+        // 대화가 완전히 끝나면 On End 이벤트 실행
+        onEnd.Invoke();
     }
 
     void OnTriggerEnter2D(Collider2D other)

@@ -16,6 +16,15 @@ public class DialogueBox : MonoBehaviour
 
     public Image portraitImage;
 
+    [Header("스토리 일러스트")]
+    public Image storyIllustrationImage;
+
+    [Header("대사 진행 효과음")]
+    public AudioSource dialogueAudioSource;
+
+    [Header("특정 대사 효과음")]
+    public AudioSource specialAudioSource;
+
     public bool isOpen = false;
 
     public Talk nearTalk;
@@ -33,7 +42,6 @@ public class DialogueBox : MonoBehaviour
     private int pick = 1;
 
     private float defaultBodyFontSize;
-
     private bool battleAlreadyStarted = false;
 
     void Awake()
@@ -42,6 +50,9 @@ public class DialogueBox : MonoBehaviour
 
         if (portraitImage != null)
             portraitImage.gameObject.SetActive(false);
+
+        if (storyIllustrationImage != null)
+            storyIllustrationImage.gameObject.SetActive(false);
     }
 
     void Update()
@@ -56,16 +67,13 @@ public class DialogueBox : MonoBehaviour
 
         if (choosing)
         {
-            bool up = kb.upArrowKey.wasPressedThisFrame;
-            bool down = kb.downArrowKey.wasPressedThisFrame;
-
-            if (up)
+            if (kb.upArrowKey.wasPressedThisFrame)
             {
                 pick = 1;
                 DrawChoices();
             }
 
-            if (down)
+            if (kb.downArrowKey.wasPressedThisFrame)
             {
                 pick = 2;
                 DrawChoices();
@@ -87,6 +95,9 @@ public class DialogueBox : MonoBehaviour
 
     public void Open(Talk talk)
     {
+        if (talk == null || talk.lines == null || talk.lines.Length == 0)
+            return;
+
         current = talk;
         index = 0;
         isOpen = true;
@@ -117,6 +128,22 @@ public class DialogueBox : MonoBehaviour
             portraitImage.gameObject.SetActive(face != null);
         }
 
+        Sprite illustration = current.lines[index].illustration;
+
+        if (storyIllustrationImage != null)
+        {
+            storyIllustrationImage.sprite = illustration;
+            storyIllustrationImage.gameObject.SetActive(illustration != null);
+        }
+
+        // 현재 대사에 지정된 효과음만 재생
+        AudioClip specialSound = current.lines[index].soundEffect;
+
+        if (specialSound != null && specialAudioSource != null)
+        {
+            specialAudioSource.PlayOneShot(specialSound);
+        }
+
         bool last = index == current.lines.Length - 1;
 
         if (last && current.choice1 != "")
@@ -125,7 +152,11 @@ public class DialogueBox : MonoBehaviour
 
     void Next()
     {
-        index += 1;
+        // 대사 진행 효과음 재생
+        if (dialogueAudioSource != null)
+            dialogueAudioSource.Play();
+
+        index++;
 
         if (index < current.lines.Length)
             ShowLine();
@@ -139,7 +170,6 @@ public class DialogueBox : MonoBehaviour
         pick = 1;
 
         DrawChoices();
-
         choicePanel.SetActive(true);
     }
 
@@ -168,8 +198,6 @@ public class DialogueBox : MonoBehaviour
         else
             chosen.onChoice2.Invoke();
 
-        chosen.OnDialogueFinished();
-
         CheckEnemyActivation(chosen);
         StartBattleIfTarget(chosen);
     }
@@ -194,13 +222,11 @@ public class DialogueBox : MonoBehaviour
         if (finishedTalk != battleTalk || battleAfterTalk == null)
             return;
 
-        // 첫 번째 대화가 끝나면 첫 번째 전투 시작
         if (!battleAlreadyStarted)
         {
             battleAlreadyStarted = true;
             battleAfterTalk.StartBattleImmediately();
         }
-        // 첫 번째 승리 후 대사가 끝나면 부활 및 두 번째 전투
         else if (battleAfterTalk.waitingForSecondBattle)
         {
             battleAfterTalk.ReviveForSecondBattle();
@@ -222,6 +248,9 @@ public class DialogueBox : MonoBehaviour
 
         if (portraitImage != null)
             portraitImage.gameObject.SetActive(false);
+
+        if (storyIllustrationImage != null)
+            storyIllustrationImage.gameObject.SetActive(false);
 
         current = null;
 

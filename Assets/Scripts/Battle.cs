@@ -34,6 +34,10 @@ public class Battle : MonoBehaviour
     [HideInInspector]
     public bool secondFormActive = false;
 
+    // 두 번째 전투 열쇠 중복 지급 방지
+    [HideInInspector]
+    public bool secondBattleKeyGranted = false;
+
     void Update()
     {
         restTimer -= Time.deltaTime;
@@ -96,7 +100,6 @@ public class Battle : MonoBehaviour
         hp = secondFormHp;
         attack = secondFormAttack;
 
-        // 맵 캐릭터 스프라이트 변경
         SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>(true);
 
         if (sr != null && secondFormSprite != null)
